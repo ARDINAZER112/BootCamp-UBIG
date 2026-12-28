@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phytons</title>
+    <link rel="icon" href="icon.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="game" aria-label="Game Phytons">
+
+        <header class="game__header">
+            <img class="game__icon" src="icon.webp" width="90" height="90" alt="Ikon Phytons: ular hijau">
+            <h1 class="game__title"><span>Uler Python Programing</span></h1>
+        </header>
+
+        <section id="screen-instructions" class="screen" aria-labelledby="instructions-title">
+            <h2 id="instructions-title">Cara Maen</h2>
+            <ul class="instructions">
+                <li>Gerakkan ular dengan tombol panah atau <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>.</li>
+                <li>Ular tidak bisa langsung berbalik arah.</li>
+                <li>Makan pelet untuk memperpanjang ular dan menambah skor.</li>
+                <li>Pelet hilang setelah 5 detik, jadi bergeraklah cepat.</li>
+                <li>Menembus tepi papan akan muncul di sisi seberang.</li>
+                <li>Menabrak badan sendiri berarti game over.</li>
+                <li>Tekan <kbd>Spasi</kbd> untuk Rewind sampai 5 detik ke belakang.</li>
+            </ul>
+
+            <label for="player-name">Nama pemain</label>
+            <input id="player-name" type="text" maxlength="20" autocomplete="off" placeholder="Masukkan nama kamu"
+                aria-required="true">
+
+            <button id="btn-play" class="btn" type="button" disabled>Play</button>
+        </section>
+
+        <section id="screen-game" class="screen screen--hidden" aria-label="Papan permainan">
+            <div class="hud" role="status" aria-live="off">
+                <span>Pemain: <strong id="hud-name">-</strong></span>
+                <span>Waktu: <strong id="hud-time">00:00</strong></span>
+                <span>Skor: <strong id="hud-score">6</strong></span>
+                <span>Highscore: <strong id="hud-highscore">0</strong></span>
+            </div>
+
+            <canvas id="board" width="960" height="600" aria-label="Papan game 48 kali 30 kotak"></canvas>
+
+            <div class="controls">
+                <button id="btn-rewind" class="btn" type="button">Rewind (Spasi)</button>
+
+                <div id="rewind-panel" class="rewind screen--hidden">
+                    <label for="rewind-seeker">Mundur (detik)</label>
+                    <input id="rewind-seeker" type="range" min="0" max="5" step="1" value="5" aria-valuemin="0"
+                        aria-valuemax="5">
+                    <button id="btn-cancel-rewind" class="btn" type="button">Cancel Rewind</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="gameover" class="modal screen--hidden" role="alertdialog" aria-modal="true"
+            aria-labelledby="gameover-title">
+            <div class="modal__box">
+                <h2 id="gameover-title">Game Over</h2>
+                <p>Skor kamu: <strong id="final-score">0</strong></p>
+                <p>Highscore: <strong id="final-highscore">0</strong></p>
+                <button id="btn-restart" class="btn" type="button">Main Lagi</button>
+            </div>
+        </div>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

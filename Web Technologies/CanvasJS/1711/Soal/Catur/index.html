@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maen Catur 2D yuk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+        <canvas id="chessCanvas" width="640" height="640"></canvas>
+        <aside class="panel">
+            <h1>Game Catur 2D</h1>
+
+            <p class="row">Giliran: <strong id="turnText">White</strong></p>
+            <p class="row">Status: <strong id="statusText">Playing</strong></p>
+
+            <section>
+                <h2>Bidak Ditangkap</h2>
+                <p class="cap-label">Oleh White (bidak Black)</p>
+                <div id="captureByWhite" class="captured"></div>
+                <p class="cap-label">Oleh Black (bidak White)</p>
+                <div id="captureByBlack" class="captured"></div>
+            </section>
+
+            <button id="resetBtn" type="button">Reset Gamenya</button>
+        </aside>
+    </main>
+
+    <div id="promotionOverlay" class="overlay hidden">
+        <div class="modal">
+            <h2>Promosi Pion</h2>
+            <p>Pilih bidak pengganti:</p>
+            <div id="promotionOptions" class="promo-options"></div>
+        </div>
+    </div>
+
+    <div id="gameOverOverlay" class="overlay hidden">
+        <div class="modal">
+            <h2 id="gameOverTitle">Skakmat!</h2>
+            <p id="gameOverMessage"></p>
+            <div class="modal-actions">
+                <button id="playAgainBtn" type="button">Main Lagi</button>
+                <button id="viewBoardBtn" type="button">Lihat Papan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

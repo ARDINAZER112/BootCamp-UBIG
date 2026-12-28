@@ -1,0 +1,143 @@
+diff -ru /tmp/app.orig/Http/Controllers/AuthController.php app/Http/Controllers/AuthController.php
+--- /tmp/app.orig/Http/Controllers/AuthController.php	2026-11-12 14:03:21.757477078 +0000
++++ app/Http/Controllers/AuthController.php	2026-11-12 14:03:21.802478569 +0000
+@@ -34,6 +34,8 @@
+             'password' => Hash::make($request->password),
+         ]);
+ 
++        $token = $users->createToken('login_tokens')->plainTextToken;
++
+         return response()->json([
+             'status' => "success",
+             'message' => 'Registration successful',
+@@ -41,9 +43,11 @@
+                 'id' => $users->id,
+                 'name' => $users->name,
+                 'email' => $users->email,
+-                'created_at' => $users->login_tokens,
++                'created_at' => $users->created_at,
++                'updated_at' => $users->updated_at,
++                'token' => $token,
+             ]
+-        ], 200);
++        ], 201);
+ 
+     }
+ 
+@@ -98,7 +102,7 @@
+ 
+         return response()->json([
+             'status' => 'success',
+-            'message' => 'logout successful',
++            'message' => 'Logout successful',
+         ], 200);
+     }
+ }
+diff -ru /tmp/app.orig/Http/Controllers/PageController.php app/Http/Controllers/PageController.php
+--- /tmp/app.orig/Http/Controllers/PageController.php	2026-11-12 14:03:21.757477078 +0000
++++ app/Http/Controllers/PageController.php	2026-11-12 14:03:21.801478536 +0000
+@@ -82,7 +82,7 @@
+                     'name' => $f->name,
+                     'slug' => $f->name,
+                     'type' => $f->type,
+-                    'value' => $f->value->get($f->id),
++                    'value' => $values->get($f->id),
+                 ])->values(),
+             ];
+         })->values();
+@@ -140,9 +140,7 @@
+         return response()->json([
+             'status' => 'success',
+             'message' => 'Page updated successful',
+-            'data' => [
+-                'page' => $page->fresh(),
+-            ],
++            'data' => $page->fresh(),
+         ], 200);
+     }
+ 
+@@ -179,7 +177,7 @@
+     {
+         return response()->json([
+             'status' => 'error',
+-            'message' => 'Not Found'
++            'message' => 'Not found'
+         ], 404);
+     }
+ 
+@@ -187,7 +185,7 @@
+     {
+         return response()->json([
+             'status' => 'error',
+-            'message' => 'Forbidden Access'
++            'message' => 'Forbidden access'
+         ], 403);
+     }
+ }
+\ No newline at end of file
+diff -ru /tmp/app.orig/Http/Controllers/SectionController.php app/Http/Controllers/SectionController.php
+--- /tmp/app.orig/Http/Controllers/SectionController.php	2026-11-12 14:03:21.757477078 +0000
++++ app/Http/Controllers/SectionController.php	2026-11-12 14:03:21.802478569 +0000
+@@ -46,7 +46,7 @@
+             'data' => [
+                 'id' => $section->id,
+                 'page_id' => $section->page_id,
+-                'tempalate_id' => $section->template_id,
++                'template_id' => $section->template_id,
+                 'position' => $section->position,
+                 'template' => [
+                     'id' => $template->id,
+@@ -130,7 +130,7 @@
+ 
+         return response()->json([
+             'status' => 'success',
+-            'message' => 'Section fields updated successfull',
++            'message' => 'Section fields updated successful',
+             'data' => [
+                 'id' => $section->id,
+                 'page_id' => $section->page_id,
+diff -ru /tmp/app.orig/Http/Controllers/TemplateController.php app/Http/Controllers/TemplateController.php
+--- /tmp/app.orig/Http/Controllers/TemplateController.php	2026-11-12 14:03:21.757477078 +0000
++++ app/Http/Controllers/TemplateController.php	2026-11-12 14:03:21.801478536 +0000
+@@ -19,7 +19,7 @@
+         return response()->json([
+             'status' => 'success',
+             'message' => 'Get all templates successful',
+-            'data' => ['Template' => $templates],
++            'data' => ['templates' => $templates],
+         ], 200);
+     }
+ 
+@@ -50,13 +50,13 @@
+             'id' => $template->id,
+             'name' => $template->name,
+             'slug' => $template->slug,
+-            'fields' => [
+-                'id' => $template->fields,
+-                'template_id' => $template->fields,
+-                'name' => $template->fields,
+-                'slug' => $template->fields,
+-                'type' => $template->fields,
+-            ]
++            'fields' => $template->fields->map(fn($f) => [
++                'id' => $f->id,
++                'template_id' => $f->template_id,
++                'name' => $f->name,
++                'slug' => $f->name,
++                'type' => $f->type,
++            ])->values(),
+         ];
+     }
+ 
+--- bootstrap/app.php	2026-11-12 14:03:21.761477211 +0000
++++ bootstrap/app.php	2026-11-12 14:03:21.802478569 +0000
+@@ -20,7 +20,7 @@
+         $exceptions->render(function (AuthenticationException $e, Request $request) {
+             return response()->json([
+                 'status' => 'error',
+-                'message' => 'Unauthorized',
+-            ]);
++                'message' => 'Unauthenticated.',
++            ], 401);
+         });
+     })->create();

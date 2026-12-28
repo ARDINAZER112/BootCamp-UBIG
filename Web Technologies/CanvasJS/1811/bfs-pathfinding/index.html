@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BFS Pathfinding - HTML5 Canvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>BFS Pathfinding</h1>
+    <p class="hint">Klik petak untuk menambah/menghapus tembok.</p>
+
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <div class="controls">
+      <button id="btnStart">Start BFS</button>
+      <button id="btnStep">Step (+1)</button>
+      <button id="btnRandom">Random Maze</button>
+      <button id="btnReset" class="secondary">Reset</button>
+    </div>
+
+    <div class="info">
+      <div>Queue: <strong id="statQueue">0</strong></div>
+      <div>Visited: <strong id="statVisited">0</strong></div>
+      <div>Status: <strong id="statStatus">Siap</strong></div>
+    </div>
+
+    <ul class="legend">
+      <li><i style="background:#22c55e"></i>Start</li>
+      <li><i style="background:#ef4444"></i>End</li>
+      <li><i style="background:#334155"></i>Wall</li>
+      <li><i style="background:#38bdf8"></i>Visited</li>
+      <li><i style="background:#facc15"></i>Shortest Path</li>
+    </ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

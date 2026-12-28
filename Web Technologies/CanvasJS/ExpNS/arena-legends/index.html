@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arena Legends</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud"></div>
+
+  <!-- Joystick (muncul saat layar sisi kiri disentuh) -->
+  <div id="joystick"><div id="knob"></div></div>
+
+  <!-- Tombol skill -->
+  <div id="tombol-skill">
+    <button data-skill="0">Nova</button>
+    <button data-skill="1">Dash</button>
+    <button data-skill="2" class="ult">ULT</button>
+  </div>
+
+  <!-- Layar awal / akhir -->
+  <div id="layar">
+    <h1 id="judul">ARENA LEGENDS</h1>
+    <p id="pesan">MOBA 5v5: kamu (biru) + 4 sekutu AI melawan 5 musuh. Hancurkan base merah di pojok kanan atas.</p>
+    <p>Gerak: WASD / panah atau joystick layar. Skill: Q = Nova, E = Dash, R = Ultimate.</p>
+    <button id="mulai">Mulai</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

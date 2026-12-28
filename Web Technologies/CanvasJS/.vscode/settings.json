@@ -1,0 +1,14 @@
+{
+    "telemetry.feedback.enabled": false,
+    "powermode.enabled": true,
+    "powermode.combo.location": "editor",
+    "powermode.explosions.offset": 0,
+    "powermode.combo.counterEnabled": "show",
+    "powermode.combo.timerEnabled": "show",
+    "powermode.combo.threshold": 1,
+    "powermode.explosions.size": 1,
+    "powermode.explosions.duration": 100,
+    "powermode.combo.counterSize": 1,
+    "powermode.explosions.enabled": true,
+    "powermode.explosions.frequency": 0
+}

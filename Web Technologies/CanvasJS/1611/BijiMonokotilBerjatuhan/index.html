@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Biji Monokotil Berjatuhan</title>
+    <link rel="icon" href="./icon/icon.jpeg" type="icon/jpeg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Audio Backsound -->
+    <audio id="bgAudioEl" loop preload="auto"></audio>
+
+    <!-- Menu Pengaturan (Pojok Kanan Atas) -->
+    <div class="bg-menu-wrapper">
+        <button id="bgToggleBtn" class="bg-toggle-btn" type="button">
+            <span class="btn-icon">⚙️</span>
+            <span class="btn-text">Pengaturan</span>
+        </button>
+
+        <div id="bgMenuPanel" class="bg-menu-panel">
+            <div class="panel-header">
+                <span>Pengaturan Game</span>
+            </div>
+
+            <!-- Bagian Background -->
+            <div class="menu-group">
+                <div class="group-title">🖼️ Background</div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Preset Media</div>
+                    <div class="bg-type-group">
+                        <button type="button" class="bg-option-btn active" data-type="image">🖼️ Image</button>
+                        <button type="button" class="bg-option-btn" data-type="gif">🎞️ GIF</button>
+                        <button type="button" class="bg-option-btn" data-type="video">🎥 Video</button>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">
+                        <span>Kegelapan Layer</span>
+                        <span id="overlayValue">70%</span>
+                    </div>
+                    <input type="range" id="bgOpacitySlider" min="20" max="90" value="70" class="bg-slider">
+                </div>
+
+                <div class="menu-section">
+                    <label class="bg-upload-label">
+                        <span>📁 Ganti File Background</span>
+                        <input type="file" id="bgFileInput" accept="image/*,video/*">
+                    </label>
+                </div>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <!-- Bagian Backsound -->
+            <div class="menu-group">
+                <div class="group-title">🎵 Backsound</div>
+
+                <div class="audio-controls-row">
+                    <button type="button" id="audioMuteBtn" class="audio-status-btn active">🔊 Aktif</button>
+                    <button type="button" id="audioResetBtn" class="audio-reset-btn" title="Kembali ke audio bawaan">↺
+                        Default</button>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">
+                        <span>Volume Musik</span>
+                        <span id="volumeValue">50%</span>
+                    </div>
+                    <input type="range" id="audioVolumeSlider" min="0" max="100" value="50" class="bg-slider">
+                </div>
+
+                <div class="menu-section">
+                    <div class="audio-file-name" id="audioFileName">Audio: Bawaan (bgm.mp3)</div>
+                    <label class="bg-upload-label">
+                        <span>🎶 Unggah Backsound (MP3/WAV)</span>
+                        <input type="file" id="audioFileInput" accept="audio/*">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arena Game Full Browser -->
+    <div class="game-container">
+        <div id="bgLayer" class="bg-layer">
+            <img id="bgImageEl" src="./assets/bg.mp4" alt="Background">
+            <video id="bgVideoEl" autoplay loop muted playsinline></video>
+            <div id="bgOverlay" class="bg-overlay"></div>
+        </div>
+        <canvas id="mainCanvas"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

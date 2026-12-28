@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perjalanan menemukan lahan untuk di ubah ke lahan sawit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+        <h1>Perjalanan untuk menemukan lahan sawit baru</h1>
+        <p class="hint">Klik petak untuk menambahkan/membakar halangan untuk menemukan lahan sawit baru</p>
+
+        <canvas id="canvas" width="500" height="500"></canvas>
+
+        <div class="controls">
+            <button id="btnStart">Start Perjalanannya</button>
+            <button id="btnStep">Survey lahan +1</button>
+            <button id="btnRandom">Randomkan halangannya</button>
+            <button id="btnReset" class="secondary">Coba reset perjalanannya <strong>Awas nanti kena bakar dan jadi
+                    antek antek
+                    asing</strong></button>
+        </div>
+
+        <div class="info">
+            <div>Queue: <strong id="statQueue">0</strong></div>
+            <div>Visited: <strong id="statVisited">0</strong></div>
+            <div>Status: <strong id="statStatus">Siap Survey</strong></div>
+        </div>
+
+        <ul class="legend">
+            <li><i style="background: #22c55e;">Mulai perjalanannya</i></li>
+            <li><i style="background: #ef4444;">Stop perjalanannya</i></li>
+            <li><i style="background: #334155;">Halangannya <strong>Mau dibakarkah?</strong></i></li>
+            <li><i style="background: #38bdf8;">Pelihat perjalanannya</i></li>
+            <li><i style="background: #facc15;">Jalur terpendek untuk memanam sawit</i></li>
+        </ul>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

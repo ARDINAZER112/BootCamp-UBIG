@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catur Open World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+        <canvas id="chessCanvas" width="640" height="640"></canvas>
+        <aside class="panel">
+            <h1>Catur Open World</h1>
+
+            <p class="row">Bidak: <strong id="turnText">Lv 1 · Peasant</strong></p>
+            <p class="row">HP: <strong id="hpText"></strong></p>
+            <p class="row">XP: <strong id="xpText"></strong></p>
+            <p class="row">Status: <strong id="statusText">Menjelajah</strong></p>
+
+            <canvas id="mini" width="192" height="192"></canvas>
+
+            <section>
+                <h2>Musuh Dikalahkan</h2>
+                <div id="captureByWhite" class="captured"></div>
+            </section>
+
+            <section>
+                <h2>Senjata</h2>
+                <div id="weapons" class="weapons"></div>
+                <p id="hint"></p>
+            </section>
+
+            <button id="resetBtn" type="button">Dunia Baru</button>
+        </aside>
+    </main>
+
+    <div id="overlay" class="overlay hidden">
+        <div class="modal">
+            <h2 id="overlayTitle"></h2>
+            <p>Mau jelajah dunia baru?</p>
+            <button id="overlayBtn" type="button">Main Lagi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class jobcategory extends Model
+{
+    protected $table = "job_categories";
+    protected $fillable = [
+        'id',
+        'jobcategory'
+    ];
+}

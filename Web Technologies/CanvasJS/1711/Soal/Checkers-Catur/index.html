@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkers 2D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="main">
+        <header class="hud">
+            <div id="turn" class="hud-items">Giliran: Putih</div>
+            <div class="hud-items">Si Putih tih: <span id="whiteCount">12</span></div>
+            <div class="hud-items">Si Hitam tam: <span id="blackCount">12</span></div>
+            <button id="resetBtn" type="button"> Coba Reset Gamenya</button>
+        </header>
+        <canvas id="board" width="640" height="640"></canvas>
+    </main>
+    <div id="winnerModal" class="overlay hidden">
+        <div class="modal">
+            <h2 id="winnerText">Yey menang</h2>
+            <p id="winnerReason">Si Putih menang</p>
+            <button id="playAgainBtn">Maen Lagi</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
